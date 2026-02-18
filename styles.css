@@ -1,0 +1,1046 @@
+/* ============================================
+   POS SYSTEM CSS LIBRARY
+   Una librería CSS modular para Point of Sale
+   ============================================ */
+
+/* ============================================
+   📦 TABLA DE CONTENIDOS
+   ============================================
+   
+   1. VARIABLES CSS (Design Tokens)
+   2. RESET Y BASE
+   3. UTILIDADES (Utility Classes)
+   4. COMPONENTES REUTILIZABLES
+   5. COMPONENTES ESPECÍFICOS POS
+   6. RESPONSIVE Y MOBILE
+   
+   ============================================ */
+
+
+/* ============================================
+   1️⃣ VARIABLES CSS (DESIGN TOKENS)
+   ============================================ */
+
+:root {
+  /* 🎨 COLORES PRINCIPALES */
+  --color-primary: #10b981;           /* Verde principal - Botones y acentos */
+  --color-primary-hover: #059669;     /* Verde hover - Estado hover */
+  --color-primary-light: #34d399;     /* Verde claro - Variantes */
+  
+  /* 🌑 COLORES DE FONDO */
+  --color-bg-dark: #0a0c0f;           /* Fondo principal de la app */
+  --color-bg-darker: #07080a;         /* Fondo más oscuro */
+  --color-bg-card: #141619;           /* Fondo de tarjetas y paneles */
+  --color-bg-card-hover: #1c1f24;     /* Fondo de tarjetas en hover */
+  --color-bg-sidebar: #0d0f12;        /* Fondo del sidebar */
+  --color-bg-input: #1a1d22;          /* Fondo de inputs */
+  --color-bg-product: #1e2128;        /* Fondo de productos */
+  
+  /* 📝 COLORES DE TEXTO */
+  --color-text-primary: #ffffff;      /* Texto principal - Títulos */
+  --color-text-secondary: #a1a1aa;    /* Texto secundario - Subtítulos */
+  --color-text-muted: #71717a;        /* Texto atenuado - Metadatos */
+  
+  /* 🔲 COLORES DE BORDE */
+  --color-border: #27272a;            /* Borde principal */
+  --color-border-light: #3f3f46;      /* Borde más claro - Hover */
+  
+  /* ✅ COLORES DE ESTADO */
+  --color-success: #10b981;           /* Verde - Éxito */
+  --color-danger: #ef4444;            /* Rojo - Error/Peligro */
+  --color-warning: #f59e0b;           /* Naranja - Advertencia */
+  --color-info: #3b82f6;              /* Azul - Información */
+  
+  /* 💫 SOMBRAS */
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.4);        /* Sombra de tarjetas */
+  --shadow-glow: 0 0 20px rgba(16, 185, 129, 0.2);     /* Resplandor verde */
+  
+  /* 📏 ESPACIADO */
+  --space-xs: 0.25rem;    /* 4px  - Espaciado extra pequeño */
+  --space-sm: 0.5rem;     /* 8px  - Espaciado pequeño */
+  --space-md: 0.75rem;    /* 12px - Espaciado medio */
+  --space-lg: 1rem;       /* 16px - Espaciado grande */
+  --space-xl: 1.5rem;     /* 24px - Espaciado extra grande */
+  --space-2xl: 2rem;      /* 32px - Espaciado muy grande */
+  
+  /* 🔘 BORDES REDONDEADOS */
+  --radius-sm: 0.375rem;  /* 6px  - Radio pequeño */
+  --radius-md: 0.5rem;    /* 8px  - Radio medio */
+  --radius-lg: 0.75rem;   /* 12px - Radio grande */
+  --radius-xl: 1rem;      /* 16px - Radio extra grande */
+  --radius-2xl: 1.25rem;  /* 20px - Radio muy grande */
+  
+  /* 🔤 TIPOGRAFÍA */
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.5rem;     /* 24px */
+  --font-medium: 500;     /* Peso medio */
+  --font-semibold: 600;   /* Peso semibold */
+  --font-bold: 700;       /* Peso bold */
+  
+  /* ⚡ TRANSICIONES */
+  --transition-fast: 150ms ease;      /* Transición rápida */
+  --transition-normal: 200ms ease;    /* Transición normal */
+}
+
+
+
+/* ============================================
+   2️⃣ RESET Y ESTILOS BASE
+   ============================================ */
+
+* {
+  margin: 0;                    /* Elimina márgenes por defecto */
+  padding: 0;                   /* Elimina padding por defecto */
+  box-sizing: border-box;       /* Incluye padding y border en el tamaño */
+}
+
+html, body {
+  height: 100%;                                   /* Altura completa */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background-color: var(--color-bg-dark);         /* Fondo oscuro */
+  color: var(--color-text-primary);               /* Texto blanco */
+  line-height: 1.5;                               /* Altura de línea */
+  -webkit-font-smoothing: antialiased;            /* Suavizado de fuentes */
+}
+
+button {
+  font-family: inherit;         /* Hereda la fuente */
+  cursor: pointer;              /* Cursor de puntero */
+  border: none;                 /* Sin borde por defecto */
+  background: none;             /* Sin fondo por defecto */
+}
+
+img {
+  max-width: 100%;              /* Imágenes responsive */
+  height: auto;                 /* Mantiene proporción */
+  display: block;               /* Elimina espacio inferior */
+}
+
+
+/* ============================================
+   3️⃣ CLASES UTILITARIAS
+   ============================================ */
+
+/* LAYOUT - FLEXBOX */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.flex-1 { flex: 1; }
+
+/* ESPACIADO - GAP */
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-lg { gap: var(--space-lg); }
+
+/* ESPACIADO - PADDING */
+.p-lg { padding: var(--space-lg); }
+.p-xl { padding: var(--space-xl); }
+
+/* TIPOGRAFÍA - TAMAÑOS */
+.text-xs { font-size: var(--text-xs); }
+.text-sm { font-size: var(--text-sm); }
+.text-lg { font-size: var(--text-lg); }
+.text-xl { font-size: var(--text-xl); }
+.text-2xl { font-size: var(--text-2xl); }
+
+/* TIPOGRAFÍA - PESOS */
+.font-medium { font-weight: var(--font-medium); }
+.font-semibold { font-weight: var(--font-semibold); }
+.font-bold { font-weight: var(--font-bold); }
+
+/* COLORES DE TEXTO */
+.text-primary { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-muted { color: var(--color-text-muted); }
+
+/* OVERFLOW */
+.overflow-hidden { overflow: hidden; }
+.overflow-y-auto { overflow-y: auto; }
+
+
+
+/* ============================================
+   4️⃣ COMPONENTES REUTILIZABLES
+   ============================================ */
+
+/* ------------------------------------------
+   🔘 BOTONES
+   Uso: <button class="btn btn-primary">Click</button>
+   ------------------------------------------ */
+
+.btn {
+  display: inline-flex;                 /* Flex para alinear contenido */
+  align-items: center;                  /* Centra verticalmente */
+  justify-content: center;              /* Centra horizontalmente */
+  gap: var(--space-sm);                 /* Espacio entre icono y texto */
+  padding: 0.625rem 1rem;               /* Padding interno */
+  font-size: var(--text-sm);            /* Tamaño 14px */
+  font-weight: var(--font-medium);      /* Peso medio */
+  border-radius: var(--radius-md);      /* Bordes redondeados */
+  border: none;                         /* Sin borde */
+  cursor: pointer;                      /* Cursor de puntero */
+  transition: all var(--transition-fast); /* Transición suave */
+  white-space: nowrap;                  /* No rompe líneas */
+}
+
+.btn svg {
+  width: 16px;                          /* Ancho del icono */
+  height: 16px;                         /* Alto del icono */
+}
+
+.btn-primary {
+  background-color: var(--color-primary);     /* Fondo verde */
+  color: white;                               /* Texto blanco */
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover); /* Verde más oscuro */
+  box-shadow: var(--shadow-glow);             /* Resplandor verde */
+}
+
+/* ------------------------------------------
+   📝 INPUTS
+   Uso: <input type="text" class="input">
+   ------------------------------------------ */
+
+.input {
+  width: 100%;                                /* Ancho completo */
+  padding: 0.625rem 1rem;                     /* Padding interno */
+  background-color: var(--color-bg-input);    /* Fondo oscuro */
+  border: 1px solid var(--color-border);      /* Borde sutil */
+  border-radius: var(--radius-md);            /* Bordes redondeados */
+  color: var(--color-text-primary);           /* Texto blanco */
+  font-size: var(--text-sm);                  /* Tamaño 14px */
+  font-family: inherit;                       /* Hereda fuente */
+  transition: all var(--transition-fast);     /* Transición suave */
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);             /* Placeholder gris */
+}
+
+.input:focus {
+  outline: none;                              /* Sin outline nativo */
+  border-color: var(--color-primary);         /* Borde verde */
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2); /* Resplandor verde */
+}
+
+.input-search {
+  padding-left: 2.5rem;                       /* Espacio para icono */
+}
+
+/* ------------------------------------------
+   👤 AVATARS
+   Uso: <img src="user.jpg" class="avatar">
+   ------------------------------------------ */
+
+.avatar {
+  width: 40px;                                /* Ancho 40px */
+  height: 40px;                               /* Alto 40px */
+  border-radius: 50%;                         /* Completamente redondo */
+  object-fit: cover;                          /* Recorta imagen */
+  border: 2px solid var(--color-border);      /* Borde sutil */
+  flex-shrink: 0;                             /* No se encoge */
+}
+
+/* ------------------------------------------
+   🏷️ BADGES
+   Uso: <span class="badge">3</span>
+   ------------------------------------------ */
+
+.badge {
+  display: inline-flex;                       /* Flex inline */
+  align-items: center;                        /* Centra verticalmente */
+  justify-content: center;                    /* Centra horizontalmente */
+  padding: 0.25rem 0.5rem;                    /* Padding compacto */
+  font-size: var(--text-xs);                  /* Texto pequeño 12px */
+  font-weight: var(--font-semibold);          /* Peso semibold */
+  border-radius: var(--radius-sm);            /* Bordes redondeados */
+}
+
+/* ------------------------------------------
+   SCROLLBAR PERSONALIZADA
+   ------------------------------------------ */
+
+::-webkit-scrollbar {
+  width: 6px;                                 /* Ancho 6px */
+  height: 6px;                                /* Alto 6px */
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-dark);           /* Fondo oscuro */
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);            /* Color gris */
+  border-radius: 3px;                         /* Bordes redondeados */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-light);      /* Color más claro */
+}
+
+
+
+/* ============================================
+   5️⃣ COMPONENTES ESPECÍFICOS POS
+   ============================================ */
+
+/* ------------------------------------------
+   📐 LAYOUT PRINCIPAL
+   ------------------------------------------ */
+
+.pos-app {
+  display: flex;                              /* Flex para layout horizontal */
+  min-height: 100vh;                          /* Altura mínima de pantalla */
+  background-color: var(--color-bg-dark);     /* Fondo oscuro */
+}
+
+/* ------------------------------------------
+   📂 SIDEBAR NAVIGATION
+   ------------------------------------------ */
+
+.nav-sidebar {
+  width: 64px;                                /* Ancho fijo 64px */
+  background-color: var(--color-bg-sidebar);  /* Fondo oscuro */
+  border-right: 1px solid var(--color-border); /* Borde derecho */
+  display: flex;                              /* Flex para layout vertical */
+  flex-direction: column;                     /* Dirección vertical */
+  align-items: center;                        /* Centra horizontalmente */
+  padding: var(--space-lg) 0;                 /* Padding vertical */
+  gap: var(--space-xs);                       /* Espacio entre items */
+  position: fixed;                            /* Posición fija */
+  left: 0;                                    /* Pegado a la izquierda */
+  top: 0;                                     /* Pegado arriba */
+  height: 100vh;                              /* Altura completa */
+  z-index: 100;                               /* Por encima del contenido */
+}
+
+.logo-box {
+  width: 40px;                                /* Ancho 40px */
+  height: 40px;                               /* Alto 40px */
+  background-color: var(--color-primary);     /* Fondo verde */
+  border-radius: var(--radius-md);            /* Bordes redondeados */
+  display: flex;                              /* Flex para centrar */
+  align-items: center;                        /* Centra verticalmente */
+  justify-content: center;                    /* Centra horizontalmente */
+  margin-bottom: var(--space-lg);             /* Margen inferior */
+  color: white;                               /* Icono blanco */
+}
+
+.logo-box svg {
+  width: 20px;                                /* Ancho del icono */
+  height: 20px;                               /* Alto del icono */
+}
+
+.nav-item {
+  width: 44px;                                /* Ancho 44px */
+  height: 44px;                               /* Alto 44px */
+  display: flex;                              /* Flex para centrar */
+  align-items: center;                        /* Centra verticalmente */
+  justify-content: center;                    /* Centra horizontalmente */
+  border-radius: var(--radius-md);            /* Bordes redondeados */
+  color: var(--color-text-muted);             /* Color gris */
+  cursor: pointer;                            /* Cursor de puntero */
+  transition: all var(--transition-fast);     /* Transición suave */
+}
+
+.nav-item svg {
+  width: 20px;                                /* Ancho del icono */
+  height: 20px;                               /* Alto del icono */
+}
+
+.nav-item:hover {
+  background-color: var(--color-bg-card);     /* Fondo sutil */
+  color: var(--color-text-primary);           /* Texto blanco */
+}
+
+.nav-item.active {
+  background-color: rgba(16, 185, 129, 0.15); /* Fondo verde claro */
+  color: var(--color-primary);                /* Texto verde */
+}
+
+/* ------------------------------------------
+   📱 MAIN CONTENT
+   ------------------------------------------ */
+
+.main-content {
+  margin-left: 64px;                          /* Espacio para sidebar */
+  margin-right: 320px;                        /* Espacio para cart panel */
+  flex: 1;                                    /* Ocupa espacio disponible */
+  display: flex;                              /* Flex para layout vertical */
+  flex-direction: column;                     /* Dirección vertical */
+  overflow: hidden;                           /* Oculta desbordamiento */
+}
+
+/* ------------------------------------------
+   🔝 HEADER
+   ------------------------------------------ */
+
+.pos-header {
+  display: flex;                              /* Flex para alinear */
+  align-items: center;                        /* Centra verticalmente */
+  justify-content: space-between;             /* Espacio entre elementos */
+  padding: var(--space-lg) var(--space-xl);   /* Padding interno */
+  background-color: var(--color-bg-dark);     /* Fondo oscuro */
+  border-bottom: 1px solid var(--color-border); /* Borde inferior */
+  gap: var(--space-lg);                       /* Espacio entre elementos */
+}
+
+.breadcrumb {
+  font-size: var(--text-xs);                  /* Tamaño 12px */
+  color: var(--color-text-muted);             /* Color gris */
+  text-transform: uppercase;                  /* Mayúsculas */
+  letter-spacing: 0.05em;                     /* Espaciado de letras */
+  margin-bottom: 0.25rem;                     /* Margen inferior */
+}
+
+.page-title {
+  font-size: var(--text-2xl);                 /* Tamaño 24px */
+  font-weight: var(--font-bold);              /* Peso bold */
+  color: var(--color-text-primary);           /* Texto blanco */
+}
+
+.user-profile {
+  display: flex;                              /* Flex para alinear */
+  align-items: center;                        /* Centra verticalmente */
+  gap: var(--space-md);                       /* Espacio entre elementos */
+}
+
+.user-info {
+  text-align: right;                          /* Texto alineado a la derecha */
+}
+
+.user-name {
+  font-size: var(--text-sm);                  /* Tamaño 14px */
+  font-weight: var(--font-medium);            /* Peso medio */
+  color: var(--color-text-primary);           /* Texto blanco */
+}
+
+.user-role {
+  font-size: var(--text-xs);                  /* Tamaño 12px */
+  color: var(--color-text-muted);             /* Texto gris */
+}
+
+/* ------------------------------------------
+   🔍 SEARCH BAR
+   ------------------------------------------ */
+
+.search-container {
+  padding: var(--space-md) var(--space-xl) var(--space-md);
+}
+
+.search-wrapper {
+  position: relative;                         /* Para posicionar icono */
+  max-width: 500px;                           /* Ancho máximo */
+}
+
+.search-wrapper svg {
+  position: absolute;                         /* Posición absoluta */
+  left: 12px;                                 /* Desde la izquierda */
+  top: 50%;                                   /* Centro vertical */
+  transform: translateY(-50%);                /* Ajuste de centro */
+  color: var(--color-text-muted);             /* Color gris */
+  width: 18px;                                /* Ancho 18px */
+  height: 18px;                               /* Alto 18px */
+  pointer-events: none;                       /* No interfiere con clicks */
+}
+
+/* ------------------------------------------
+   🏷️ CATEGORY TABS
+   ------------------------------------------ */
+
+.category-tabs {
+  display: flex;                              /* Flex para alinear */
+  gap: var(--space-sm);                       /* Espacio entre tabs */
+  padding: var(--space-md) var(--space-xl);   /* Padding interno */
+  overflow-x: auto;                           /* Scroll horizontal */
+  -webkit-overflow-scrolling: touch;          /* Scroll suave en iOS */
+}
+
+.category-tab {
+  padding: 0.5rem 1rem;                       /* Padding interno */
+  font-size: var(--text-sm);                  /* Tamaño 14px */
+  font-weight: var(--font-medium);            /* Peso medio */
+  border-radius: var(--radius-md);            /* Bordes redondeados */
+  background-color: transparent;              /* Sin fondo */
+  color: var(--color-text-secondary);         /* Texto gris */
+  border: none;                               /* Sin borde */
+  cursor: pointer;                            /* Cursor de puntero */
+  transition: all var(--transition-fast);     /* Transición suave */
+  white-space: nowrap;                        /* No rompe líneas */
+  flex-shrink: 0;                             /* No se encoge */
+}
+
+.category-tab:hover {
+  background-color: var(--color-bg-card);     /* Fondo sutil */
+  color: var(--color-text-primary);           /* Texto blanco */
+}
+
+.category-tab.active {
+  background-color: var(--color-primary);     /* Fondo verde */
+  color: white;                               /* Texto blanco */
+}
+
+
+/* ------------------------------------------
+   🛍️ PRODUCTS GRID
+   ------------------------------------------ */
+
+.products-grid {
+  display: grid;                              /* Grid layout */
+  grid-template-columns: repeat(4, 1fr);      /* 4 columnas iguales */
+  gap: var(--space-lg);                       /* Espacio entre productos */
+  padding: var(--space-lg) var(--space-xl);   /* Padding interno */
+  overflow-y: auto;                           /* Scroll vertical */
+  flex: 1;                                    /* Ocupa espacio disponible */
+}
+
+/* Product Card */
+.product-card {
+  background-color: var(--color-bg-product);  /* Fondo oscuro */
+  border-radius: var(--radius-xl);            /* Bordes muy redondeados */
+  overflow: hidden;                           /* Oculta desbordamiento */
+  cursor: pointer;                            /* Cursor de puntero */
+  transition: all var(--transition-normal);   /* Transición suave */
+  border: 1px solid transparent;              /* Borde transparente */
+}
+
+.product-card:hover {
+  transform: translateY(-2px);                /* Eleva ligeramente */
+  box-shadow: var(--shadow-card);             /* Sombra pronunciada */
+  border-color: var(--color-border-light);    /* Borde visible */
+}
+
+.product-image {
+  width: 100%;                                /* Ancho completo */
+  aspect-ratio: 1;                            /* Proporción cuadrada */
+  object-fit: cover;                          /* Recorta imagen */
+}
+
+.product-info {
+  padding: var(--space-md);                   /* Padding interno */
+}
+
+.product-code {
+  font-size: 0.625rem;                        /* Tamaño 10px */
+  color: var(--color-text-muted);             /* Color gris */
+  text-transform: uppercase;                  /* Mayúsculas */
+  letter-spacing: 0.05em;                     /* Espaciado de letras */
+  margin-bottom: 0.25rem;                     /* Margen inferior */
+}
+
+.product-name {
+  font-size: var(--text-sm);                  /* Tamaño 14px */
+  font-weight: var(--font-medium);            /* Peso medio */
+  color: var(--color-text-primary);           /* Texto blanco */
+  margin-bottom: var(--space-sm);             /* Margen inferior */
+  white-space: nowrap;                        /* No rompe líneas */
+  overflow: hidden;                           /* Oculta desbordamiento */
+  text-overflow: ellipsis;                    /* Puntos suspensivos */
+}
+
+.product-price {
+  font-size: var(--text-base);                /* Tamaño 16px */
+  font-weight: var(--font-bold);              /* Peso bold */
+  color: var(--color-primary);                /* Color verde */
+}
+
+.product-original-price {
+  font-size: var(--text-xs);                  /* Tamaño 12px */
+  color: var(--color-text-muted);             /* Color gris */
+  text-decoration: line-through;              /* Tachado */
+  margin-left: var(--space-xs);               /* Margen izquierdo */
+}
+
+/* ------------------------------------------
+   🛒 CART PANEL
+   ------------------------------------------ */
+
+.cart-panel {
+  width: 320px;                               /* Ancho fijo 320px */
+  background-color: var(--color-bg-card);     /* Fondo oscuro */
+  border-left: 1px solid var(--color-border); /* Borde izquierdo */
+  display: flex;                              /* Flex para layout vertical */
+  flex-direction: column;                     /* Dirección vertical */
+  position: fixed;                            /* Posición fija */
+  right: 0;                                   /* Pegado a la derecha */
+  top: 0;                                     /* Pegado arriba */
+  height: 100vh;                              /* Altura completa */
+  z-index: 90;                                /* Por encima del contenido */
+}
+
+.cart-header {
+  padding: var(--space-lg);                   /* Padding interno */
+  border-bottom: 1px solid var(--color-border); /* Borde inferior */
+  display: flex;                              /* Flex para alinear */
+  align-items: center;                        /* Centra verticalmente */
+  justify-content: space-between;             /* Espacio entre elementos */
+}
+
+.cart-title {
+  font-size: var(--text-lg);                  /* Tamaño 18px */
+  font-weight: var(--font-semibold);          /* Peso semibold */
+  color: var(--color-text-primary);           /* Texto blanco */
+}
+
+.cart-badge {
+  width: 24px;                                /* Ancho 24px */
+  height: 24px;                               /* Alto 24px */
+  background-color: var(--color-danger);      /* Fondo rojo */
+  color: white;                               /* Texto blanco */
+  font-size: var(--text-xs);                  /* Tamaño 12px */
+  font-weight: var(--font-semibold);          /* Peso semibold */
+  border-radius: var(--radius-sm);            /* Bordes redondeados */
+  display: flex;                              /* Flex para centrar */
+  align-items: center;                        /* Centra verticalmente */
+  justify-content: center;                    /* Centra horizontalmente */
+}
+
+/* Add Customer Button */
+.add-customer-btn {
+  display: flex;                              /* Flex para alinear */
+  align-items: center;                        /* Centra verticalmente */
+  gap: var(--space-sm);                       /* Espacio entre icono y texto */
+  padding: var(--space-md) var(--space-lg);   /* Padding interno */
+  color: var(--color-text-secondary);         /* Texto gris */
+  font-size: var(--text-sm);                  /* Tamaño 14px */
+  background: none;                           /* Sin fondo */
+  border: none;                               /* Sin borde */
+  border-bottom: 1px solid var(--color-border); /* Borde inferior */
+  cursor: pointer;                            /* Cursor de puntero */
+  width: 100%;                                /* Ancho completo */
+  text-align: left;                           /* Texto alineado a la izquierda */
+  transition: all var(--transition-fast);     /* Transición suave */
+}
+
+.add-customer-btn:hover {
+  background-color: var(--color-bg-input);    /* Fondo sutil */
+  color: var(--color-text-primary);           /* Texto blanco */
+}
+
+.add-customer-btn svg {
+  width: 16px;                                /* Ancho del icono */
+  height: 16px;                               /* Alto del icono */
+}
+
+/* Cart Items Container */
+.cart-items-container {
+  flex: 1;                                    /* Ocupa espacio disponible */
+  overflow-y: auto;                           /* Scroll vertical */
+}
+
+/* Cart Item */
+.cart-item {
+  display: flex;                              /* Flex para alinear */
+  gap: var(--space-md);                       /* Espacio entre elementos */
+  padding: var(--space-md) var(--space-lg);   /* Padding interno */
+  border-bottom: 1px solid var(--color-border); /* Borde inferior */
+}
+
+.cart-item-image {
+  width: 48px;                                /* Ancho 48px */
+  height: 48px;                               /* Alto 48px */
+  border-radius: var(--radius-md);            /* Bordes redondeados */
+  object-fit: cover;                          /* Recorta imagen */
+  flex-shrink: 0;                             /* No se encoge */
+}
+
+.cart-item-info {
+  flex: 1;                                    /* Ocupa espacio disponible */
+  min-width: 0;                               /* Permite truncar texto */
+}
+
+.cart-item-name {
+  font-size: var(--text-sm);                  /* Tamaño 14px */
+  font-weight: var(--font-medium);            /* Peso medio */
+  color: var(--color-text-primary);           /* Texto blanco */
+  margin-bottom: 0.25rem;                     /* Margen inferior */
+  white-space: nowrap;                        /* No rompe líneas */
+  overflow: hidden;                           /* Oculta desbordamiento */
+  text-overflow: ellipsis;                    /* Puntos suspensivos */
+}
+
+.cart-item-original-price {
+  font-size: var(--text-xs);                  /* Tamaño 12px */
+  color: var(--color-text-muted);             /* Color gris */
+  text-decoration: line-through;              /* Tachado */
+}
+
+.cart-item-controls {
+  display: flex;                              /* Flex para alinear */
+  align-items: center;                        /* Centra verticalmente */
+  gap: var(--space-sm);                       /* Espacio entre elementos */
+  margin-top: var(--space-sm);                /* Margen superior */
+}
+
+.cart-item-btn {
+  width: 24px;                                /* Ancho 24px */
+  height: 24px;                               /* Alto 24px */
+  display: flex;                              /* Flex para centrar */
+  align-items: center;                        /* Centra verticalmente */
+  justify-content: center;                    /* Centra horizontalmente */
+  background-color: var(--color-bg-input);    /* Fondo oscuro */
+  border: none;                               /* Sin borde */
+  border-radius: var(--radius-sm);            /* Bordes redondeados */
+  color: var(--color-text-secondary);         /* Color gris */
+  cursor: pointer;                            /* Cursor de puntero */
+  transition: all var(--transition-fast);     /* Transición suave */
+}
+
+.cart-item-btn:hover {
+  background-color: var(--color-border-light); /* Fondo más claro */
+  color: var(--color-text-primary);           /* Texto blanco */
+}
+
+.cart-item-btn svg {
+  width: 12px;                                /* Ancho del icono */
+  height: 12px;                               /* Alto del icono */
+}
+
+.cart-item-qty {
+  font-size: var(--text-sm);                  /* Tamaño 14px */
+  font-weight: var(--font-medium);            /* Peso medio */
+  color: var(--color-text-primary);           /* Texto blanco */
+  min-width: 24px;                            /* Ancho mínimo */
+  text-align: center;                         /* Texto centrado */
+}
+
+.cart-item-price {
+  font-size: var(--text-sm);                  /* Tamaño 14px */
+  font-weight: var(--font-semibold);          /* Peso semibold */
+  color: var(--color-text-primary);           /* Texto blanco */
+  text-align: right;                          /* Texto alineado a la derecha */
+}
+
+
+/* Cart Summary */
+.cart-summary {
+  padding: var(--space-lg);                   /* Padding interno */
+  border-top: 1px solid var(--color-border);  /* Borde superior */
+  margin-top: auto;                           /* Empuja al final */
+}
+
+.summary-row {
+  display: flex;                              /* Flex para alinear */
+  justify-content: space-between;             /* Espacio entre elementos */
+  margin-bottom: var(--space-sm);             /* Margen inferior */
+}
+
+.summary-label {
+  font-size: var(--text-sm);                  /* Tamaño 14px */
+  color: var(--color-text-secondary);         /* Texto gris */
+}
+
+.summary-value {
+  font-size: var(--text-sm);                  /* Tamaño 14px */
+  color: var(--color-text-primary);           /* Texto blanco */
+}
+
+.summary-total {
+  display: flex;                              /* Flex para alinear */
+  justify-content: space-between;             /* Espacio entre elementos */
+  align-items: center;                        /* Centra verticalmente */
+  padding-top: var(--space-md);               /* Padding superior */
+  margin-top: var(--space-md);                /* Margen superior */
+  border-top: 1px solid var(--color-border);  /* Borde superior */
+}
+
+.summary-total-label {
+  font-size: var(--text-base);                /* Tamaño 16px */
+  font-weight: var(--font-semibold);          /* Peso semibold */
+  color: var(--color-text-primary);           /* Texto blanco */
+}
+
+.summary-total-value {
+  font-size: var(--text-xl);                  /* Tamaño 20px */
+  font-weight: var(--font-bold);              /* Peso bold */
+  color: var(--color-primary);                /* Color verde */
+}
+
+/* Cart Actions */
+.cart-actions {
+  display: flex;                              /* Flex para alinear */
+  gap: var(--space-md);                       /* Espacio entre botones */
+  margin-bottom: var(--space-md);             /* Margen inferior */
+  margin-top: var(--space-lg);                /* Margen superior */
+}
+
+.cart-action-btn {
+  flex: 1;                                    /* Ocupa espacio igual */
+  padding: 0.625rem;                          /* Padding interno */
+  background-color: var(--color-bg-input);    /* Fondo oscuro */
+  border: 1px solid var(--color-border);      /* Borde sutil */
+  border-radius: var(--radius-md);            /* Bordes redondeados */
+  color: var(--color-text-secondary);         /* Texto gris */
+  font-size: var(--text-sm);                  /* Tamaño 14px */
+  display: flex;                              /* Flex para alinear */
+  align-items: center;                        /* Centra verticalmente */
+  justify-content: center;                    /* Centra horizontalmente */
+  gap: var(--space-sm);                       /* Espacio entre icono y texto */
+  cursor: pointer;                            /* Cursor de puntero */
+  transition: all var(--transition-fast);     /* Transición suave */
+}
+
+.cart-action-btn:hover {
+  background-color: var(--color-bg-card-hover); /* Fondo más claro */
+  color: var(--color-text-primary);           /* Texto blanco */
+}
+
+.cart-action-btn svg {
+  width: 16px;                                /* Ancho del icono */
+  height: 16px;                               /* Alto del icono */
+}
+
+/* Checkout Button */
+.checkout-btn {
+  width: 100%;                                /* Ancho completo */
+  padding: 1rem;                              /* Padding interno */
+  background-color: var(--color-primary);     /* Fondo verde */
+  color: white;                               /* Texto blanco */
+  border: none;                               /* Sin borde */
+  border-radius: var(--radius-lg);            /* Bordes redondeados */
+  font-size: var(--text-base);                /* Tamaño 16px */
+  font-weight: var(--font-semibold);          /* Peso semibold */
+  display: flex;                              /* Flex para alinear */
+  align-items: center;                        /* Centra verticalmente */
+  justify-content: center;                    /* Centra horizontalmente */
+  gap: var(--space-sm);                       /* Espacio entre icono y texto */
+  cursor: pointer;                            /* Cursor de puntero */
+  transition: all var(--transition-fast);     /* Transición suave */
+}
+
+.checkout-btn:hover {
+  background-color: var(--color-primary-hover); /* Verde más oscuro */
+  box-shadow: var(--shadow-glow);             /* Resplandor verde */
+}
+
+.checkout-btn svg {
+  width: 20px;                                /* Ancho del icono */
+  height: 20px;                               /* Alto del icono */
+}
+
+
+/* ============================================
+   6️⃣ RESPONSIVE Y MOBILE
+   ============================================ */
+
+/* ------------------------------------------
+   CONTROLES MÓVILES (Checkbox Hack)
+   ------------------------------------------ */
+
+/* Ocultar los checkboxes */
+.sidebar-toggle-input,
+.cart-toggle-input {
+  display: none;                              /* Ocultar checkboxes */
+}
+
+/* Overlay oscuro (oculto por defecto) */
+.overlay {
+  display: none;                              /* Oculto por defecto */
+  position: fixed;                            /* Posición fija */
+  top: 0;                                     /* Pegado arriba */
+  left: 0;                                    /* Pegado a la izquierda */
+  right: 0;                                   /* Pegado a la derecha */
+  bottom: 0;                                  /* Pegado abajo */
+  background-color: rgba(0, 0, 0, 0.5);       /* Fondo negro translúcido */
+  z-index: 95;                                /* Por encima del contenido */
+  cursor: pointer;                            /* Cursor de puntero */
+}
+
+/* Botones móviles (ocultos en desktop) */
+.btn-hamburger,
+.btn-cart-mobile {
+  display: none;                              /* Ocultos por defecto */
+  padding: 0.5rem;                            /* Padding interno */
+  background-color: transparent;              /* Sin fondo */
+  color: var(--color-text-primary);           /* Texto blanco */
+  border-radius: var(--radius-md);            /* Bordes redondeados */
+  cursor: pointer;                            /* Cursor de puntero */
+  transition: all var(--transition-fast);     /* Transición suave */
+  position: relative;                         /* Para posicionar badge */
+}
+
+.btn-hamburger:hover,
+.btn-cart-mobile:hover {
+  background-color: var(--color-bg-card);     /* Fondo sutil */
+}
+
+.btn-hamburger svg,
+.btn-cart-mobile svg {
+  width: 24px;                                /* Ancho del icono */
+  height: 24px;                               /* Alto del icono */
+}
+
+/* Badge del cart móvil */
+.cart-badge-mobile {
+  position: absolute;                         /* Posición absoluta */
+  top: 0;                                     /* Pegado arriba */
+  right: 0;                                   /* Pegado a la derecha */
+  width: 18px;                                /* Ancho 18px */
+  height: 18px;                               /* Alto 18px */
+  background-color: var(--color-danger);      /* Fondo rojo */
+  color: white;                               /* Texto blanco */
+  font-size: 10px;                            /* Tamaño 10px */
+  font-weight: var(--font-bold);              /* Peso bold */
+  border-radius: 50%;                         /* Completamente redondo */
+  display: flex;                              /* Flex para centrar */
+  align-items: center;                        /* Centra verticalmente */
+  justify-content: center;                    /* Centra horizontalmente */
+}
+
+/* ------------------------------------------
+   TABLETS GRANDES (< 1200px)
+   ------------------------------------------ */
+@media (max-width: 1200px) {
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);    /* 3 columnas */
+  }
+  
+  .cart-panel {
+    width: 280px;                             /* Cart más estrecho */
+  }
+  
+  .main-content {
+    margin-right: 280px;                      /* Ajustar margen */
+  }
+}
+
+/* ------------------------------------------
+   TABLETS (< 992px)
+   ------------------------------------------ */
+@media (max-width: 992px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);    /* 2 columnas */
+  }
+}
+
+/* ------------------------------------------
+   MÓVILES (< 768px)
+   ------------------------------------------ */
+@media (max-width: 768px) {
+  /* Mostrar botones móviles */
+  .btn-hamburger,
+  .btn-cart-mobile {
+    display: block;                           /* Mostrar botones */
+  }
+  
+  /* Sidebar oculto por defecto */
+  .nav-sidebar {
+    transform: translateX(-100%);             /* Fuera de pantalla */
+    transition: transform 0.3s ease;          /* Transición suave */
+    z-index: 1000;                            /* Por encima del overlay */
+  }
+  
+  /* Sidebar visible cuando checkbox está marcado */
+  .sidebar-toggle-input:checked ~ .pos-app .nav-sidebar {
+    transform: translateX(0);                 /* Visible */
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5); /* Sombra */
+  }
+  
+  /* Overlay visible cuando sidebar está abierto */
+  .sidebar-toggle-input:checked ~ .pos-app .sidebar-overlay {
+    display: block;                           /* Mostrar overlay */
+    animation: fadeIn 0.3s ease;              /* Animación de entrada */
+  }
+  
+  /* Main content sin márgenes */
+  .main-content {
+    margin-left: 0;                           /* Sin margen izquierdo */
+    margin-right: 0;                          /* Sin margen derecho */
+  }
+  
+  /* Cart panel oculto por defecto */
+  .cart-panel {
+    transform: translateX(100%);              /* Fuera de pantalla */
+    transition: transform 0.3s ease;          /* Transición suave */
+    z-index: 1000;                            /* Por encima del overlay */
+    width: 100%;                              /* Ancho completo */
+    max-width: 320px;                         /* Ancho máximo */
+  }
+  
+  /* Cart panel visible cuando checkbox está marcado */
+  .cart-toggle-input:checked ~ .pos-app .cart-panel {
+    transform: translateX(0);                 /* Visible */
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.5); /* Sombra */
+  }
+  
+  /* Overlay visible cuando cart está abierto */
+  .cart-toggle-input:checked ~ .pos-app .cart-overlay {
+    display: block;                           /* Mostrar overlay */
+    animation: fadeIn 0.3s ease;              /* Animación de entrada */
+  }
+  
+  /* Animación de fade in */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  /* Header ajustado */
+  .pos-header {
+    padding: var(--space-md);                 /* Padding reducido */
+    gap: var(--space-md);                     /* Gap reducido */
+  }
+  
+  .page-title {
+    font-size: var(--text-lg);                /* Título más pequeño */
+  }
+  
+  /* Ocultar info de usuario */
+  .user-info {
+    display: none;                            /* Ocultar en móvil */
+  }
+  
+  /* Search container */
+  .search-container {
+    padding: var(--space-md);                 /* Padding reducido */
+  }
+  
+  .search-wrapper {
+    max-width: 100%;                          /* Ancho completo */
+  }
+  
+  /* Category tabs */
+  .category-tabs {
+    padding: var(--space-md);                 /* Padding reducido */
+  }
+  
+  /* Products grid */
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);    /* 2 columnas */
+    padding: var(--space-md);                 /* Padding reducido */
+    gap: var(--space-md);                     /* Gap reducido */
+  }
+}
+
+/* ------------------------------------------
+   MÓVILES PEQUEÑOS (< 480px)
+   ------------------------------------------ */
+@media (max-width: 480px) {
+  .products-grid {
+    grid-template-columns: 1fr;               /* 1 columna */
+  }
+  
+  .product-card {
+    max-width: 100%;                          /* Ancho completo */
+  }
+  
+  .page-title {
+    font-size: var(--text-base);              /* Título aún más pequeño */
+  }
+  
+  .breadcrumb {
+    font-size: 0.625rem;                      /* Breadcrumb más pequeño */
+  }
+}
+
+
+/* ============================================
+   FIN DE LA LIBRERÍA CSS
+   ============================================ */

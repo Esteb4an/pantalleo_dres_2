@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POS System - Point of Sale</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Checkbox para controlar el sidebar (móvil) -->
+  <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle-input">
+  
+  <!-- Checkbox para controlar el cart (móvil) -->
+  <input type="checkbox" id="cart-toggle" class="cart-toggle-input">
+  
+  <div class="pos-app">
+    <!-- Overlay para cerrar menús -->
+    <label for="sidebar-toggle" class="overlay sidebar-overlay"></label>
+    <label for="cart-toggle" class="overlay cart-overlay"></label>
+    
+    <!-- Sidebar Navigation -->
+    <nav class="nav-sidebar">
+      <div class="logo-box">
+        <i data-lucide="layout-grid"></i>
+      </div>
+      <div class="nav-item active">
+        <i data-lucide="layout-grid"></i>
+      </div>
+      <div class="nav-item">
+        <i data-lucide="bar-chart-3"></i>
+      </div>
+      <div class="nav-item">
+        <i data-lucide="users"></i>
+      </div>
+      <div class="nav-item">
+        <i data-lucide="shopping-cart"></i>
+      </div>
+      <div class="nav-item">
+        <i data-lucide="settings"></i>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="pos-header">
+        <!-- Botón Hamburguesa (solo móvil) -->
+        <label for="sidebar-toggle" class="btn-hamburger">
+          <i data-lucide="menu"></i>
+        </label>
+
+        <div>
+          <div class="breadcrumb">POS / Point of Sale</div>
+          <h1 class="page-title">New Sale</h1>
+        </div>
+        
+        <div class="user-profile">
+          <div class="user-info">
+            <div class="user-name">Alex Thompson</div>
+            <div class="user-role">Register #04</div>
+          </div>
+          <img 
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" 
+            alt="Alex Thompson" 
+            class="avatar"
+          />
+        </div>
+
+        <!-- Botón Cart Móvil -->
+        <label for="cart-toggle" class="btn-cart-mobile">
+          <i data-lucide="shopping-cart"></i>
+          <span class="cart-badge-mobile">3</span>
+        </label>
+      </header>
+
+      <!-- Search Bar -->
+      <div class="search-container">
+        <div class="search-wrapper">
+          <i data-lucide="search"></i>
+          <input 
+            type="text" 
+            placeholder="Search products..."
+            class="input input-search"
+          />
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="category-tabs">
+        <button class="category-tab active">All Items</button>
+        <button class="category-tab">Beverages</button>
+        <button class="category-tab">Food</button>
+        <button class="category-tab">Supplies</button>
+        <button class="category-tab">Digital</button>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=300&h=300&fit=crop" alt="Sparkling Mineral Water" class="product-image">
+          <div class="product-info">
+            <div class="product-code">SKU-0001</div>
+            <div class="product-name">Sparkling Mineral Water</div>
+            <div>
+              <span class="product-price">$3.50</span>
+              <span class="product-original-price">$3.90</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1607958996333-41aef7caefaa?w=300&h=300&fit=crop" alt="Wild Blueberry Muffin" class="product-image">
+          <div class="product-info">
+            <div class="product-code">SKU-0002</div>
+            <div class="product-name">Wild Blueberry Muffin</div>
+            <div>
+              <span class="product-price">$4.75</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?w=300&h=300&fit=crop" alt="Classic Hot Latte" class="product-image">
+          <div class="product-info">
+            <div class="product-code">SKU-4410</div>
+            <div class="product-name">Classic Hot Latte</div>
+            <div>
+              <span class="product-price">$5.20</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300&h=300&fit=crop" alt="Signature Beef Burger" class="product-image">
+          <div class="product-info">
+            <div class="product-code">SKU-4470</div>
+            <div class="product-name">Signature Beef Burger</div>
+            <div>
+              <span class="product-price">$12.90</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=300&h=300&fit=crop" alt="Large Sea Salt Fries" class="product-image">
+          <div class="product-info">
+            <div class="product-code">SKU-0003</div>
+            <div class="product-name">Large Sea Salt Fries</div>
+            <div>
+              <span class="product-price">$4.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=300&h=300&fit=crop" alt="Earl Grey Tea" class="product-image">
+          <div class="product-info">
+            <div class="product-code">SKU-0004</div>
+            <div class="product-name">Earl Grey Tea</div>
+            <div>
+              <span class="product-price">$3.25</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=300&h=300&fit=crop" alt="Tropical Fruit Punch" class="product-image">
+          <div class="product-info">
+            <div class="product-code">SKU-0005</div>
+            <div class="product-name">Tropical Fruit Punch</div>
+            <div>
+              <span class="product-price">$6.50</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&h=300&fit=crop" alt="Mediterranean Salad" class="product-image">
+          <div class="product-info">
+            <div class="product-code">SKU-0006</div>
+            <div class="product-name">Mediterranean Salad</div>
+            <div>
+              <span class="product-price">$9.80</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Cart Panel -->
+    <aside class="cart-panel">
+      <!-- Cart Header -->
+      <div class="cart-header">
+        <h2 class="cart-title">Current Sale</h2>
+        <span class="cart-badge">3</span>
+      </div>
+
+      <!-- Add Customer Button -->
+      <button class="add-customer-btn">
+        <i data-lucide="user"></i>
+        <span>Add Customer...</span>
+      </button>
+
+      <!-- Cart Items -->
+      <div class="cart-items-container">
+        <!-- Cart Item 1 -->
+        <div class="cart-item">
+          <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=100&h=100&fit=crop" alt="Sparkling Mineral Water" class="cart-item-image">
+          <div class="cart-item-info">
+            <div class="cart-item-name">Sparkling Mineral Water</div>
+            <div class="cart-item-original-price">$3.90</div>
+            <div class="cart-item-controls">
+              <button class="cart-item-btn">
+                <i data-lucide="minus"></i>
+              </button>
+              <span class="cart-item-qty">2</span>
+              <button class="cart-item-btn">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="cart-item-price">$7.00</div>
+        </div>
+
+        <!-- Cart Item 2 -->
+        <div class="cart-item">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=100&h=100&fit=crop" alt="Signature Beef Burger" class="cart-item-image">
+          <div class="cart-item-info">
+            <div class="cart-item-name">Signature Beef Burger</div>
+            <div class="cart-item-controls">
+              <button class="cart-item-btn">
+                <i data-lucide="minus"></i>
+              </button>
+              <span class="cart-item-qty">1</span>
+              <button class="cart-item-btn">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="cart-item-price">$12.90</div>
+        </div>
+
+        <!-- Cart Item 3 -->
+        <div class="cart-item">
+          <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=100&h=100&fit=crop" alt="Large Sea Salt Fries" class="cart-item-image">
+          <div class="cart-item-info">
+            <div class="cart-item-name">Large Sea Salt Fries</div>
+            <div class="cart-item-controls">
+              <button class="cart-item-btn">
+                <i data-lucide="minus"></i>
+              </button>
+              <span class="cart-item-qty">1</span>
+              <button class="cart-item-btn">
+                <i data-lucide="plus"></i>
+              </button>
+            </div>
+          </div>
+          <div class="cart-item-price">$4.00</div>
+        </div>
+      </div>
+
+      <!-- Cart Summary -->
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span class="summary-label">Subtotal</span>
+          <span class="summary-value">$23.90</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Tax (8.5%)</span>
+          <span class="summary-value">$2.03</span>
+        </div>
+        <div class="summary-total">
+          <span class="summary-total-label">Total</span>
+          <span class="summary-total-value">$25.93</span>
+        </div>
+
+        <!-- Cart Actions -->
+        <div class="cart-actions">
+          <button class="cart-action-btn">
+            <i data-lucide="tag"></i>
+            Discount
+          </button>
+          <button class="cart-action-btn">
+            <i data-lucide="receipt"></i>
+            Receipt
+          </button>
+        </div>
+
+        <!-- Checkout Button -->
+        <button class="checkout-btn">
+          <i data-lucide="credit-card"></i>
+          CHECKOUT (Space)
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Inicializar iconos de Lucide
+    lucide.createIcons();
+  </script>
+</body>
+</html>
